@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aryavrut School Management — Product Note</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm 10mm 12mm; }
+  :root {
+    --ink: #1d2620;
+    --muted: #55605a;
+    --green: #1f4d3a;
+    --green-soft: #e8efe9;
+    --paper: #fbf9f4;
+    --rule: #d5d0c2;
+    --amber: #a2611a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 8.7pt;
+    line-height: 1.34;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  header.masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+  .masthead .kicker {
+    font-size: 7.1pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin: 0 0 2px;
+  }
+  .masthead h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 20pt;
+    line-height: 1.05;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .masthead .meta {
+    text-align: right;
+    font-size: 7.4pt;
+    color: var(--muted);
+    line-height: 1.32;
+    white-space: nowrap;
+  }
+  .masthead .meta strong { color: var(--ink); }
+  .lede {
+    background: var(--green-soft);
+    border-left: 4px solid var(--green);
+    padding: 6px 10px;
+    margin: 0 0 8px;
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+  .lede strong { color: var(--green); }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11.4pt;
+    margin: 9px 0 3px;
+    color: var(--green);
+    line-height: 1.12;
+  }
+  h2 .num {
+    display: inline-block;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7pt;
+    font-weight: 700;
+    color: #fff;
+    background: var(--green);
+    border-radius: 2px;
+    padding: 1px 4px;
+    vertical-align: 2px;
+    margin-right: 4px;
+    letter-spacing: 0.04em;
+  }
+  h3 { font-size: 8.9pt; margin: 0 0 1px; color: var(--ink); }
+  p { margin: 0 0 4px; }
+  ul { margin: 1px 0 4px; padding-left: 13px; }
+  li { margin-bottom: 1.5px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  table { width: 100%; border-collapse: collapse; margin: 3px 0 5px; font-size: 7.8pt; line-height: 1.3; }
+  th, td { text-align: left; vertical-align: top; padding: 3px 4.5px; border-bottom: 1px solid var(--rule); }
+  thead th {
+    background: var(--green);
+    color: #fff;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: none;
+    padding: 3px 4.5px;
+  }
+  tbody tr:nth-child(even) td { background: #f6f3ea; }
+  td.rowhead { font-weight: 700; color: var(--green); width: 14.5%; }
+  .fact { font-weight: 700; }
+  .callout {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 6px 9px;
+    margin: 5px 0 6px;
+    font-size: 8.5pt;
+    line-height: 1.36;
+  }
+  .callout strong { color: var(--amber); }
+  .rec { display: grid; grid-template-columns: 20px 1fr; gap: 6px; margin-bottom: 5px; }
+  .rec .n {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--green); color: #fff; font-weight: 700; font-size: 7.9pt;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .rec p { margin: 0 0 1px; }
+  .rec .why { color: var(--muted); font-size: 8pt; }
+  .why b { color: var(--ink); }
+  .sources { font-size: 6.9pt; color: var(--muted); line-height: 1.32; border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 6px; }
+  .sources b { color: var(--ink); }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div>
+      <p class="kicker">Product note · Aryavrut School Management System</p>
+      <h1>Own the fee desk.</h1>
+    </div>
+    <div class="meta">
+      <strong>Ritik Joshi</strong><br />
+      Trial assignment · 24 December 2026<br />
+      Sources checked 24 Dec 2026
+    </div>
+  </header>
+
+  <div class="lede">
+    <strong>The short version.</strong> Aryavrut sells a configurable, quote-priced school ERP against per-student
+    subscriptions. Its sharpest wedge is not a longer module list — it is the <strong>fee desk</strong>: an
+    auditable ledger for schools whose fee rules and reconciliation do not fit a template. Fedena gates
+    reconciliation-adjacent features behind annual licence tiers; Teachmint has retired its standalone fee
+    management module and pivoted to classroom hardware. Aryavrut should package the fee desk as a standalone
+    product with a published entry price and let the rest of the ERP attach later.
+  </div>
+
+  <h2><span class="num">01</span>What Aryavrut sells today</h2>
+  <p>
+    The School Management System page (aryavrut.com/products/school-management-system, checked 24 Dec 2026) sells
+    <em>“8 modules, configured to you”</em> — student information, attendance, fee management &amp; online payment,
+    parent portal &amp; communication, exams &amp; grades, timetable, library and transport (staff &amp; HR and
+    report cards are also listed) — either ready to deploy or custom-built on Next.js, Node.js, PostgreSQL, Redis
+    and AWS. Setup and data migration are included, training is live plus a recording in Hindi or English, and
+    support is an annual maintenance contract. Pricing is private: <em>“Priced on your requirements. Quoted in
+    writing”</em> after a live demo, driven by student count, branches, modules, hosting, migration, training and
+    AMC. The comparison page frames the alternative as subscription ERP “often priced per student per year” and
+    claims Aryavrut leads on fit (fee heads, board-format report cards), cost that does not rise with every
+    admission, in-person setup and Hindi training in Himachal, and data ownership — while conceding subscription
+    ERPs lead on ready-made mobile apps, self-serve start and lower entry cost for very small schools. The
+    fee-management sub-page adds the specifics — fee heads by class, sibling/staff/merit concessions as rules,
+    instalments and late fees, online payments, receipts and SMS/WhatsApp reminders, collection and defaulter
+    reports exportable to Excel — and the option to <strong>use fee management on its own</strong> before adding
+    other modules.
+  </p>
+
+  <h2><span class="num">02</span>How two competitors are positioned</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14.5%">On the public page</th>
+        <th style="width:43%">Fedena (fedena.com)</th>
+        <th style="width:42.5%">Teachmint (teachmint.com)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="rowhead">What it is</td>
+        <td>Full school ERP: 20 core modules plus 17 standard modules, with premium and ultimate tiers; “loved by 40,000+ institutes”; unlimited users on every plan.</td>
+        <td>Classroom and device platform: the home page leads with <strong>Teachmint X</strong>, an AI-powered interactive flat panel, its apps, and pan-India installation and support.</td>
+      </tr>
+      <tr>
+        <td class="rowhead">Price shown</td>
+        <td><span class="fact">₹50,000 / ₹75,000 / ₹1,00,000 per year + GST</span> for the web app (Standard / Premium / Ultimate), billed yearly. Enterprise adds the product source code.</td>
+        <td>No ERP price on the pages checked. The motion is “Book a Demo” / “Order Now” on hardware; school-ERP pricing is not published.</td>
+      </tr>
+      <tr>
+        <td class="rowhead">Money depth</td>
+        <td>“Finance” is a core module, but <strong>payment gateway integration, Tally integration, fee import and reminders are Premium-tier items</strong>; audit and the automatic timetable generator sit in Ultimate.</td>
+        <td>The fee-management feature page states plainly that the standalone fee-management module <strong>“is no longer available”</strong> and redirects visitors to Teachmint X for teaching and learning.</td>
+      </tr>
+      <tr>
+        <td class="rowhead">Strength</td>
+        <td>Transparent flat price, breadth, unlimited users and a long track record; easy to compare on a spreadsheet.</td>
+        <td>Classroom engagement, AI content tools, an installed hardware base and strong recall with teachers.</td>
+      </tr>
+      <tr>
+        <td class="rowhead">Opening for Aryavrut</td>
+        <td>Tier-gating puts gateway, Tally, reminders and audit in higher plans; the fee model is configured “within the product’s fee model” (Aryavrut’s own comparison).</td>
+        <td>It has stepped back from standalone fee management; the back-office money workflow is not where it competes.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">03</span>What the gap means</h2>
+  <p>
+    Indian schools rarely struggle to <em>enter</em> a fee head; they struggle to <strong>defend the number
+    afterwards</strong>. A parent part-pays in July and disputes the late fee in December. A cheque bounces after
+    the receipt is printed. A staff child is also a second child. Someone asks what the family owed on 15 July. A
+    cashier double-clicks “save”. The school needs a ledger where receipts are never edited, cancellations are
+    approved by the principal and record who, when and why, late fees stop the day a quarter is fully paid and
+    re-open if that payment is reversed, and any past date is recomputed from scratch. Generic fee modules — and
+    subscription tiers — sell collection, gateway and reminders; the <strong>audit-grade ledger</strong> is rarely
+    the headline. That is the workflow prototyped in Assignment 1: append-only ledger, maker–checker reversals,
+    principal-only approvals, idempotent receipting, a part-payment waterfall, and dues for any date.
+  </p>
+  <p>
+    Teachmint’s exit from standalone fee management is a useful signal: classroom engagement and back-office money
+    workflows are different products with different buyers. Aryavrut’s stated strengths — rules configured to the
+    school, data on its own cloud or server, in-person setup and training — map directly to the fee-desk buyer:
+    the principal and the accounts office, not the teacher.
+  </p>
+
+  <h2><span class="num">04</span>What I would do next</h2>
+
+  <div class="rec keep">
+    <div class="n">1</div>
+    <div>
+      <h3>Lead with “a fee desk you can audit” as a standalone product.</h3>
+      <p>The site already allows fee-only adoption; make it the front door, not a footnote. Qualify with one question: <em>“Can you show what a family owed on any past date, and who approved every cancellation?”</em> Proof points from Assignment 1: append-only receipts, principal-only approval with who/when/why, bounced cheque = payment cancelled + ₹500 charge and the late-fee clock re-opens, part-payment waterfall, CSV for the accountant, dues for any past date.</p>
+      <p class="why"><b>Why:</b> concrete, demoable in five minutes, and hard for a tiered subscription ERP to match without an add-on.</p>
+    </div>
+  </div>
+
+  <div class="rec keep">
+    <div class="n">2</div>
+    <div>
+      <h3>Publish a starting price and a per-student band.</h3>
+      <p>Fedena publishes flat ₹50k–₹1L + GST; Teachmint publishes no ERP price. “Quote only” lets a small school assume Aryavrut is expensive and stretches every deal. A published entry price (for example a fixed annual price for the fee desk up to 300 students, then per-student bands) gives the comparison page a number to argue with, while custom work stays behind a written SOW.</p>
+      <p class="why"><b>Why:</b> the comparison page already claims cost does not rise with enrolment — a visible band makes that checkable against Fedena’s tiers.</p>
+    </div>
+  </div>
+
+  <div class="rec keep">
+    <div class="n">3</div>
+    <div>
+      <h3>Sell the cover planner as a second wedge, not another module bullet.</h3>
+      <p>Daily absence cover is a recurring headache for the academic coordinator and runs on data the school already has. Ship the same pattern as the fee desk: explainable suggestions (same subject → teaches that class → fewest covers in the last 30 days), an admin override that cannot break hard rules, and an explicit “nobody free — unfilled” state.</p>
+      <p class="why"><b>Why:</b> quick to demo, differentiates against ERPs where the timetable is a static grid, and gives a second reason to log in every morning.</p>
+    </div>
+  </div>
+
+  <div class="rec keep">
+    <div class="n">4</div>
+    <div>
+      <h3>Close the last-mile gaps schools will ask for, in this order.</h3>
+      <p>(a) A payment gateway with auto-reconciliation; (b) WhatsApp/SMS reminders with payment links; (c) parent receipt download; (d) bulk import from the school’s existing register or Excel; (e) thermal receipt print. Only then add timetable, exam and library breadth.</p>
+      <p class="why"><b>Why:</b> the fee sub-page already promises online payments, reminders and exports — table stakes at the shortlist stage, while the ledger is the differentiator.</p>
+    </div>
+  </div>
+
+  <div class="rec keep">
+    <div class="n">5</div>
+    <div>
+      <h3>Prove it in one Himachal school, in person, and publish the numbers.</h3>
+      <p>Use one school as a design partner and measure before/after: days to close month-end, unreconciled receipts, hours spent on pending-fee calls, and how often the cover coordinator overrides a suggestion. Put the case study next to the pricing page.</p>
+      <p class="why"><b>Why:</b> “configured to your school” is only credible with a named local reference, and it surfaces the real exceptions the fee rules must handle next.</p>
+    </div>
+  </div>
+
+  <h2><span class="num">05</span>What I would validate before building more</h2>
+  <div class="two-col">
+    <ul>
+      <li><strong>Five principal/accountant conversations:</strong> which fee rules above break their current software or register? Ask for their last three fee disputes and how each was settled.</li>
+      <li><strong>Price test:</strong> would a published fee-desk entry price have moved the last three deals Aryavrut lost? Show Fedena’s tiers alongside it.</li>
+    </ul>
+    <ul>
+      <li><strong>Cover-planner trust:</strong> does the coordinator accept the ranking, and would they override often? Instrument the override rate from day one.</li>
+      <li><strong>Buyer check:</strong> principal/trustee or accounts office? That decides whether the pitch is “audit-ready” or “less paperwork”.</li>
+    </ul>
+  </div>
+
+  <div class="callout keep">
+    <strong>Bottom line.</strong> Aryavrut’s School Management System competes where breadth and price transparency belong to Fedena and classroom engagement belongs to Teachmint. The winnable ground is the school’s money workflow: a fee ledger that is correct by construction, auditable on any date, and makes the principal’s approval the only way to cancel a receipt. Package that first, price it visibly, prove it in one Himachal school, then attach the rest of the ERP.
+  </div>
+
+  <div class="sources">
+    <b>Sources (all checked 24 December 2026).</b>
+    Aryavrut: aryavrut.com/products/school-management-system/ · …/school-management-system/fee-management/ · aryavrut.com/compare/aryavrut-school-software-vs-subscription-school-erp/ · aryavrut.com (home and company figures).
+    Fedena: fedena.com/pricing-and-plans (plan prices, module tiers, unlimited users, Enterprise source code, “40,000+ institutes”).
+    Teachmint: teachmint.com (home — Teachmint X, EduAI, classroom platform) · teachmint.com/en-us/features/fee-management-software (“standalone fee management module … is no longer available”).
+    Pricing and packaging change frequently and several vendors quote privately; figures above are limited to what the cited public pages showed on the date checked.
+  </div>
+
+</body>
+</html>
