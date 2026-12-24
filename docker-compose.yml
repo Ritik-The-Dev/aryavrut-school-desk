@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: aryavrut-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: aryavrut
+    ports:
+      - "5432:5432"
+    volumes:
+      - aryavrut_pgdata:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aryavrut"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  aryavrut_pgdata:
