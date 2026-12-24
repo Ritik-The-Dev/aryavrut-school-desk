@@ -107,6 +107,8 @@ Errors are JSON `{ error: { code, message } }` with meaningful status codes (401
 
 ## Assignment 2 (Option A) — Teacher Cover Planner
 
+**Why Option A over Option B (Parent Assistant).** Cover is the more valuable first build for this school. It happens every morning, with a hard deadline before the first bell, and the inputs already exist — a weekly timetable and a staff list. A wrong pick is visible immediately; a fair, explainable plan can be measured from day one (unfilled periods, cover load spread, override rate). The Parent Assistant also solves a real pain, but it depends on clean attendance and exam data plus a reliable multilingual fallback, so it is a stronger second product once those feeds are live. Option A also fits the same engineering pattern as the fee desk: deterministic rules, an audit trail for every decision, and server-enforced limits.
+
 - **Weekly timetable (`/cover/timetable`).** Principal picks Monday–Friday and assigns one teacher per class per period across 7 periods. Save replaces the whole day in one transaction and rejects double-booked teachers (`409 CONFLICT`) before writing anything.
 - **Mark absences (`/cover`).** Principal picks a weekday (date picker limited to today ±60 days; weekends are rejected), ticks one or more absent teachers and generates a plan.
 - **Suggestion rules.** For each vacancy (absent teacher's period × class), only teachers who are **not absent**, **free in that period** (not teaching any class then, not already covering another class then), and **below 2 covers that day** are eligible. Ranking is lexicographic:

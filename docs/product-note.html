@@ -127,6 +127,9 @@
   .sources { font-size: 6.9pt; color: var(--muted); line-height: 1.32; border-top: 1px solid var(--rule); padding-top: 4px; margin-top: 6px; }
   .sources b { color: var(--ink); }
   .keep { break-inside: avoid; page-break-inside: avoid; }
+  .pagebreak { break-before: page; page-break-before: always; }
+  table.plan { font-size: 7.9pt; }
+  table.plan td { padding: 3.5px 4.5px; }
 </style>
 </head>
 <body>
@@ -209,7 +212,7 @@
     </tbody>
   </table>
 
-  <h2><span class="num">03</span>What the gap means</h2>
+  <h2><span class="num">03</span>Why the fee desk first — and why the school pays</h2>
   <p>
     Indian schools rarely struggle to <em>enter</em> a fee head; they struggle to <strong>defend the number
     afterwards</strong>. A parent part-pays in July and disputes the late fee in December. A cheque bounces after
@@ -222,73 +225,103 @@
     principal-only approvals, idempotent receipting, a part-payment waterfall, and dues for any date.
   </p>
   <p>
+    The money at stake justifies a dedicated purchase. At the brief’s rates — ₹9,000 / ₹12,000 / ₹15,000 per
+    quarter across 11 year groups from Nursery to Class 10 — 600 evenly spread students generate about
+    <strong>₹2.6 crore of tuition a year</strong> before transport (₹10,909 average per quarter × 4 × 600).
+    <strong>One percentage point</strong> of missed, late or disputed fees is roughly <strong>₹2.6 lakh</strong>. A
+    principal who cannot reconcile the dues list is not merely annoyed; that money is written off or chased by
+    phone. A fee desk that makes every rupee traceable, and makes the principal’s approval the only way to cancel a
+    receipt, protects that revenue and ends the daily argument at the counter. That is why the school pays.
+  </p>
+  <p>
     Teachmint’s exit from standalone fee management is a useful signal: classroom engagement and back-office money
     workflows are different products with different buyers. Aryavrut’s stated strengths — rules configured to the
     school, data on its own cloud or server, in-person setup and training — map directly to the fee-desk buyer:
     the principal and the accounts office, not the teacher.
   </p>
 
-  <h2><span class="num">04</span>What I would do next</h2>
+  <h2 class="pagebreak" style="margin-top:0"><span class="num">04</span>What I would leave out of the first version</h2>
+  <p>
+    V1 is the counter and the principal’s office, not the parent’s phone. Deliberately out of scope:
+  </p>
+  <ul>
+    <li><strong>Online payment gateway and auto-reconciliation</strong> — merchant onboarding and settlement files add weeks; cash, UPI reference, card and cheque entry already cover the counter.</li>
+    <li><strong>WhatsApp/SMS reminders, parent portal and mobile app</strong> — good for collection, but they need templates, opt-ins, a support rota and a second product surface; exporting a dues CSV works on day one.</li>
+    <li><strong>Attendance, exams, library, transport, timetable and HR modules</strong> — breadth is Fedena’s game; each extra module delays the one that protects fee revenue.</li>
+    <li><strong>Multi-branch, multi-year switching, custom report cards and offline mode</strong> — keep one school and one academic year (the database carries year ids for later).</li>
+  </ul>
+  <p>
+    These are table stakes later, not reasons to buy first. Each adds onboarding days and support load before the
+    ledger has earned the principal’s trust.
+  </p>
 
-  <div class="rec keep">
-    <div class="n">1</div>
-    <div>
-      <h3>Lead with “a fee desk you can audit” as a standalone product.</h3>
-      <p>The site already allows fee-only adoption; make it the front door, not a footnote. Qualify with one question: <em>“Can you show what a family owed on any past date, and who approved every cancellation?”</em> Proof points from Assignment 1: append-only receipts, principal-only approval with who/when/why, bounced cheque = payment cancelled + ₹500 charge and the late-fee clock re-opens, part-payment waterfall, CSV for the accountant, dues for any past date.</p>
-      <p class="why"><b>Why:</b> concrete, demoable in five minutes, and hard for a tiered subscription ERP to match without an add-on.</p>
-    </div>
-  </div>
+  <h2><span class="num">05</span>My first 30 days at Aryavrut, week by week</h2>
+  <p>
+    Assuming one 600-student school, one academic year and the five fee rules in the brief. Estimates are working
+    days.
+  </p>
+  <table class="plan">
+    <thead>
+      <tr>
+        <th style="width:11%">Week</th>
+        <th style="width:56%">Deliverable</th>
+        <th style="width:33%">Estimate and exit check</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Week 1</strong></td>
+        <td><strong>Discovery and data.</strong> Sit with the cashier and principal; confirm the five rules in writing; extract the 600 students, fee structures, concessions and opening dues from the register; deploy staging on PostgreSQL.</td>
+        <td><strong>5 days.</strong> Principal signs off opening balances to the rupee.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 2</strong></td>
+        <td><strong>Fee desk core.</strong> Counter payment with automatic waterfall, printable receipts, idempotency against double-clicks, dues by class with CSV, dues recomputed for any past date; import the school’s real list.</td>
+        <td><strong>5 days.</strong> 20 real receipts replayed by the accountant match the register.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 3</strong></td>
+        <td><strong>Controls and parallel run.</strong> Maker–checker reversals with who/when/why, bounced-cheque ₹500 charge, server-enforced roles, append-only ledger tests. Run beside the register for a full week; train cashier and accountant in Hindi or English.</td>
+        <td><strong>5 days.</strong> Zero unexplained differences at day 15; automated tests pass on the school’s data.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 4</strong></td>
+        <td><strong>Cut over and hand over.</strong> Fix exceptions from the parallel run; go live at a month boundary; publish month-end dues from the fee desk; leave a runbook and a 30-day support rota.</td>
+        <td><strong>5 days.</strong> Month-end closed from the new ledger; baseline days-to-close and unreconciled receipts.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <em>Held in reserve:</em> 3–5 buffer days for exceptions, because opening dues from a paper register never
+    reconcile first time. If the school also wants the teacher cover planner, it is a small follow-on once timetable
+    data is clean — a second wedge, not another module bullet.
+  </p>
 
-  <div class="rec keep">
-    <div class="n">2</div>
-    <div>
-      <h3>Publish a starting price and a per-student band.</h3>
-      <p>Fedena publishes flat ₹50k–₹1L + GST; Teachmint publishes no ERP price. “Quote only” lets a small school assume Aryavrut is expensive and stretches every deal. A published entry price (for example a fixed annual price for the fee desk up to 300 students, then per-student bands) gives the comparison page a number to argue with, while custom work stays behind a written SOW.</p>
-      <p class="why"><b>Why:</b> the comparison page already claims cost does not rise with enrolment — a visible band makes that checkable against Fedena’s tiers.</p>
-    </div>
-  </div>
-
-  <div class="rec keep">
-    <div class="n">3</div>
-    <div>
-      <h3>Sell the cover planner as a second wedge, not another module bullet.</h3>
-      <p>Daily absence cover is a recurring headache for the academic coordinator and runs on data the school already has. Ship the same pattern as the fee desk: explainable suggestions (same subject → teaches that class → fewest covers in the last 30 days), an admin override that cannot break hard rules, and an explicit “nobody free — unfilled” state.</p>
-      <p class="why"><b>Why:</b> quick to demo, differentiates against ERPs where the timetable is a static grid, and gives a second reason to log in every morning.</p>
-    </div>
-  </div>
-
-  <div class="rec keep">
-    <div class="n">4</div>
-    <div>
-      <h3>Close the last-mile gaps schools will ask for, in this order.</h3>
-      <p>(a) A payment gateway with auto-reconciliation; (b) WhatsApp/SMS reminders with payment links; (c) parent receipt download; (d) bulk import from the school’s existing register or Excel; (e) thermal receipt print. Only then add timetable, exam and library breadth.</p>
-      <p class="why"><b>Why:</b> the fee sub-page already promises online payments, reminders and exports — table stakes at the shortlist stage, while the ledger is the differentiator.</p>
-    </div>
-  </div>
-
-  <div class="rec keep">
-    <div class="n">5</div>
-    <div>
-      <h3>Prove it in one Himachal school, in person, and publish the numbers.</h3>
-      <p>Use one school as a design partner and measure before/after: days to close month-end, unreconciled receipts, hours spent on pending-fee calls, and how often the cover coordinator overrides a suggestion. Put the case study next to the pricing page.</p>
-      <p class="why"><b>Why:</b> “configured to your school” is only credible with a named local reference, and it surfaces the real exceptions the fee rules must handle next.</p>
-    </div>
-  </div>
-
-  <h2><span class="num">05</span>What I would validate before building more</h2>
-  <div class="two-col">
-    <ul>
-      <li><strong>Five principal/accountant conversations:</strong> which fee rules above break their current software or register? Ask for their last three fee disputes and how each was settled.</li>
-      <li><strong>Price test:</strong> would a published fee-desk entry price have moved the last three deals Aryavrut lost? Show Fedena’s tiers alongside it.</li>
-    </ul>
-    <ul>
-      <li><strong>Cover-planner trust:</strong> does the coordinator accept the ranking, and would they override often? Instrument the override rate from day one.</li>
-      <li><strong>Buyer check:</strong> principal/trustee or accounts office? That decides whether the pitch is “audit-ready” or “less paperwork”.</li>
-    </ul>
-  </div>
+  <h2><span class="num">06</span>The assumption most likely to be wrong — and a cheap test</h2>
+  <p>
+    <strong>The risky assumption:</strong> that a principal or accounts office will pay for <em>audit-grade
+    reconciliation</em> as a standalone first purchase, rather than treating it as a checkbox inside an ERP bought
+    for attendance, the parent app or fee reminders. The acute pain may be “collect faster”, not “recompute dues as
+    of 15 July”; Fedena and Teachmint already anchor the conversation on modules and classroom tools. A small
+    school may not separate “a ledger I can defend” from “software that tracks fees”.
+  </p>
+  <p>
+    <strong>Test it in two weeks for very little.</strong> Five 30-minute calls with principals or accountants in
+    Himachal; show two one-page offers side by side — <strong>A:</strong> the audit-grade fee desk at a published
+    entry price; <strong>B:</strong> payment links plus WhatsApp/SMS reminders at the same price. Ask which they
+    would buy first, what they would pay, and for a proposed ₹5,000 refundable pilot deposit. In parallel, run a
+    one-page landing test with the same two offers and a “Book a demo” button, capped at a proposed ₹15,000 of ad
+    spend. <strong>Kill criterion:</strong> if fewer than 2 of 5 choose A, or nobody will deposit before the demo,
+    move the wedge to “get paid faster” or bundle the ledger with reminders — do not build six months of product on
+    the audit story.
+  </p>
 
   <div class="callout keep">
-    <strong>Bottom line.</strong> Aryavrut’s School Management System competes where breadth and price transparency belong to Fedena and classroom engagement belongs to Teachmint. The winnable ground is the school’s money workflow: a fee ledger that is correct by construction, auditable on any date, and makes the principal’s approval the only way to cancel a receipt. Package that first, price it visibly, prove it in one Himachal school, then attach the rest of the ERP.
+    <strong>Bottom line.</strong> Aryavrut’s School Management System competes where breadth and price transparency
+    belong to Fedena and classroom engagement belongs to Teachmint. The winnable ground is the school’s money
+    workflow: a fee ledger that is correct by construction, auditable on any date, and makes the principal’s
+    approval the only way to cancel a receipt. Lead with that, publish an entry price, leave the rest out of v1,
+    and test the audit-premium assumption before building more.
   </div>
 
   <div class="sources">
