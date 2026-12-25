@@ -9,37 +9,32 @@ The first section is the short reply intended for the first 24 hours (half a pag
 
 ## 1. First-24-hours reply (ready to send)
 
-> **Subject: Trial assignment — scope, data model and questions before I build**
+> **Subject: Trial assignment — data model, assumptions and questions (Fee Desk + Option A)**
 >
 > Hi Aryavrut team,
 >
-> Here is my read of the assignment before the build, so any wrong assumption is cheap to fix now.
+> Before I start building, here is my read so wrong assumptions are cheap to fix now.
 >
-> **What I am building**
-> - **Assignment 1 (Fee Desk):** an append-only fee ledger for one school (academic year 2026–27, Asia/Kolkata, amounts in paise). Balances, late fees and dues for any past date are *derived* from charges and posted receipts, never stored as a running number. Cashier records payments; only the principal approves reversals (enforced on the server). Receipts are never edited or deleted.
-> - **Assignment 2 (Option A, Teacher Cover Planner):** a weekly timetable, a daily absence screen, and a greedy suggestion engine. A cover teacher must be free in that period and take at most 2 covers a day; ranking is same subject → teaches that class → fewest covers in the last 30 days, with a stated reason, an admin override and an explicit "unfilled" state.
+> **Data model** (one school, 2026–27, Asia/Kolkata, amounts in paise)
+> - Setup: `students`, `users` (cashier/principal), `teachers`, `classes`, `periods`.
+> - Fees: `fee_charges` → `payment_allocations` ← `payments`; `reversal_requests` → `payment_reversals`.
+> - Cover: `timetable_entries`; `cover_plans` → `cover_assignments`.
+> - Balances, late fees and past-date dues are derived from charges and posted receipts — never stored as running totals.
 >
-> **Core tables**
-> - People & setup: `students`, `users` (cashier/principal), `academic_years`, `teachers`, `classes`, `periods`.
-> - Fees: `fee_charges` (tuition/transport/bounce) → `payment_allocations` ← `payments`; `reversal_requests` → `payment_reversals`.
-> - Cover: `timetable_entries`, `cover_plans`, `cover_assignments`.
->
-> **Assumptions I will build on unless told otherwise**
+> **Assumptions I will build on**
 > 1. Quarters are invoiced from 1 Apr / 1 Jul / 1 Oct / 1 Jan and due on the 10th; on 24 Dec 2026, Q4 is not yet due.
-> 2. Late fee is ₹50 per calendar day after the due date through the settlement date, capped at ₹1,000 per quarter; paying that quarter's tuition + transport stops the clock, and a bounced cheque reopens it.
-> 3. Part payments are allocated oldest quarter first, fees before late fee, bounce charges last; overpayment is rejected (no unallocated credit).
-> 4. Staff-child 50% beats sibling 10%; concessions apply to tuition only.
-> 5. A bounced cheque adds a flat ₹500 charge effective on the principal's approval date; a plain correction adds nothing.
-> 6. In the cover planner "last 30 days" means the 30 calendar days before the selected date; cover plans are for Monday–Friday.
+> 2. Late fee is ₹50/day after the due date through payment date, capped at ₹1,000/quarter; it stops once that quarter's tuition + transport is fully paid and reopens if the receipt is reversed.
+> 3. Part payments go oldest quarter first, fees before late fees, then bounce charges; overpayment is refused. Staff-child 50% beats sibling 10%, on tuition only.
+> 4. A bounced cheque adds ₹500 from the principal's approval date; only the principal approves reversals (server-enforced); receipts are never edited or deleted.
+> 5. Cover planner: same subject → teaches that class → fewest covers in the last 30 days; max 2 covers/day; Monday–Friday only, with admin override and an explicit "unfilled" state.
 >
 > **Questions**
-> 1. Should a payment received after a quarter's due date count as "on time" if it was paid before the 10th, or is the paid-on date always the settlement date?
-> 2. Is there any case where a student may carry an advance/credit balance, or should overpayment always be refused?
-> 3. Should the principal also be able to record payments, or is the cashier-only split strict?
-> 4. For cover, is "last 30 days" calendar days or school days, and should a teacher who teaches that class *and* the same subject get one priority over the other?
-> 5. Should a rejected reversal be reopenable by the cashier, and does a bounced cheque charge apply per cheque or per receipt?
+> 1. Is settlement based on the paid-on date or the date the payment is entered?
+> 2. Should overpayment always be refused, or may it sit as credit?
+> 3. Can the principal also record payments, or is the cashier-only split strict?
+> 4. For cover, is "last 30 days" calendar days or school days?
 >
-> I'll start building on the assumptions above and adjust as answers come in.
+> I'll start on these unless corrected.
 >
 > Thanks,
 > Ritik
