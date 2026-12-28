@@ -3,7 +3,7 @@
 **Assignment 1 — Fee Desk** (required) and **Assignment 2 — Option A: Teacher Cover Planner**, built as one small school office app for Aryavrut's trial assignment.
 
 - **Stack:** TypeScript, Next.js 16 (App Router) + React 19, Node.js, PostgreSQL 17 (`pg`), Zod, Vitest, Playwright.
-- **Data:** 100% synthetic. 72 students (Nursery–Class 10), 30 teachers, 10 classes, 7 periods, a conflict-free weekly timetable, 139 starting receipts, and 8 prior cover plans so the 30-day fairness rule has history to work with.
+- **Data:** 100% synthetic. 72 students (Nursery–Class 10), 30 teachers, 10 classes, 7 periods, a conflict-free weekly timetable, 139 starting receipts, and recent weekday cover plans so the 30-day fairness rule has history to work with.
 - **Product note (2 pages):** [`artifacts/product-note.pdf`](artifacts/product-note.pdf) · source [`docs/product-note.html`](docs/product-note.html)
 - **Screen recording (≤ 5 min):** [`artifacts/demo-recording.mp4`](artifacts/demo-recording.mp4)
 - **First-24-hours note (data model, assumptions, questions):** [`docs/data-model-assumptions-questions.md`](docs/data-model-assumptions-questions.md)
@@ -43,7 +43,7 @@ Password login uses the `SEED_CASHIER_EMAIL` / `SEED_CASHIER_PASSWORD` and `SEED
 
 Sign in as the **cashier** first:
 
-1. **`/desk`** lists all 72 students. Open **Aarav Mehta (Class 4-A)** — staff child, second child, transport opt-in. His dues on 24 Dec 2026 are **₹12,000**: ₹2,500 transport left on Q2, ₹7,500 tuition for Q3, and ₹1,000 late fee each on Q2 and Q3 (both hit the cap). The page shows each quarter's ledger and an audit trail from charges to receipts.
+1. **`/desk`** lists all 72 students. Open **Aarav Mehta (Class 4-A)** — staff child, second child, transport opt-in. On 24 Dec 2026 his dues are **₹12,000**: ₹2,500 transport left on Q2, ₹7,500 tuition for Q3, and ₹1,000 late fee each on Q2 and Q3 (both hit the cap). The page shows each quarter's ledger and an audit trail from charges to receipts. (The student page shows dues as of today; use the date picker on `/dues` to see the same figures as of 24 Dec 2026, even after Q4 is invoiced on 1 Jan 2027.)
 2. **Take a part payment** — e.g. ₹3,000 by UPI with a reference. The waterfall pays the oldest quarter first (Q2 transport ₹2,500, then Q3 tuition ₹500). A receipt is created (`R-000140` on a fresh seed) with amount in words and a print button.
 3. **Print or view the receipt** at `/receipts/[id]`. Receipts are immutable; there is no edit or delete.
 4. **Request a correction** on that receipt — choose *Bounced cheque* or *Correction*, give a reason of at least 5 characters. The request goes to the principal; the receipt still counts until it is approved.
@@ -141,7 +141,7 @@ Full write-up with tables, keys and reasoning: [`docs/data-model-assumptions-que
 2. **Quarterly billing.** A quarter's tuition and transport charges are invoiced from the quarter's start date (1 Apr / 1 Jul / 1 Oct / 1 Jan) and are collectible immediately; the due date is the 10th. On 24 Dec 2026, Q4 (invoiced 1 Jan 2027) does not count in dues yet.
 3. **Late-fee days are calendar days** after the due date through the settlement date (or as-of date if unpaid), counted as `days(dueDate → endDate)`; the due date itself is not late. The cap is ₹1,000 per quarter, independent of how many days late.
 4. **"Fully paid" means that quarter's effective tuition + transport** (after concession). Late fees are penalties and do not keep the late-fee clock running; they are collected after the oldest quarter's fees and before bounce charges. Once paid they never change, and the late fee stops growing on the settlement date.
-5. **Waterfall:** oldest quarter first; within a quarter tuition then transport; then late fees oldest first; then bounce charges oldest first. Overpayment is rejected rather than stored as credit.
+5. **Waterfall:** oldest quarter first; within a quarter tuition then transport; then late fees oldest first; then bounce charges oldest first. Overpayment is rejected rather than stored as credit. **Why this order:** settling principal fees before penalties stops the late-fee clock as early as possible; oldest-quarter-first clears the most overdue dues first; bounce charges come last because they are a flat ₹500 penalty, not a recurring fee.
 6. **Concession precedence:** staff child 50% beats sibling 10%; larger only; tuition only; never transport or penalties.
 7. **Bounced cheque charge** is a flat ₹500, effective on the date the principal approves the reversal (not the original payment date), so historical dues before approval do not include it. A plain correction reversal adds no charge.
 8. **Reversal semantics:** a reversed receipt is treated as never paid for every date; late fees and waterfall recompute automatically. Original rows stay in the database and on the receipt page as an audit trail.

@@ -369,10 +369,18 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<{
         kind: 'BOUNCED',
         reason: 'Cheque CHQ-104521 returned unpaid by the bank (insufficient funds).',
       });
-      await decideReversalRequest(principalActor, request.id, {
-        decision: 'APPROVE',
-        note: 'Bank return memo verified by the accounts office.',
-      });
+      await decideReversalRequest(
+        principalActor,
+        request.id,
+        {
+          decision: 'APPROVE',
+          note: 'Bank return memo verified by the accounts office.',
+        },
+        // Deterministic approval date after the Q2/Q3 payments (so their allocations
+        // remain valid) and before the demo cut-off: keeps seeded history and tests
+        // independent of the day the seed is run.
+        { today: '2026-10-12' },
+      );
     }
 
     // 60 generated students follow six deterministic payment profiles.
