@@ -2,6 +2,7 @@
 
 **Assignment 1 — Fee Desk** (required) and **Assignment 2 — Option A: Teacher Cover Planner**, built as one small school office app for Aryavrut's trial assignment.
 
+- **Live demo:** <https://aryavrut-fee-desk.vercel.app> — Neon Postgres, Vercel Functions in `sin1`, and one-click demo sign-in enabled.
 - **Stack:** TypeScript, Next.js 16 (App Router) + React 19, Node.js, PostgreSQL 17 (`pg`), Zod, Vitest, Playwright.
 - **Data:** 100% synthetic. 72 students (Nursery–Class 10), 30 teachers, 10 classes, 7 periods, a conflict-free weekly timetable, 139 starting receipts, and recent weekday cover plans so the 30-day fairness rule has history to work with.
 - **Product note (2 pages):** [`artifacts/product-note.pdf`](artifacts/product-note.pdf) · source [`docs/product-note.html`](docs/product-note.html)
@@ -180,6 +181,7 @@ Integration tests truncate and reseed `TEST_DATABASE_URL` on every run — never
 ```
 db/migrations/001_init.sql     schema, constraints, indexes, append-only triggers
 docker-compose.yml             PostgreSQL 17 for local dev (+ test database init)
+vercel.json                    Vercel Next.js preset + function region (sin1)
 scripts/                       setup, migrate, seed (synthetic school + payments + cover history)
 src/lib/fees/                  policy.ts, ledger.ts (pure), service.ts (DB queries/commands), types.ts
 src/lib/cover/                 planner.ts (pure), service.ts (DB queries/commands)
@@ -191,13 +193,21 @@ docs/                          first-24h note, AI usage, product note source
 artifacts/                     product-note.pdf, demo-recording.mp4
 ```
 
+## Deployment
+
+The app is live at **<https://aryavrut-fee-desk.vercel.app>** on Vercel:
+
+- `vercel.json` sets the Next.js framework preset and places functions in `sin1` (Singapore), next to the Neon Postgres database provisioned through the Vercel Marketplace.
+- Production environment variables: `DATABASE_URL` (from Neon), `SESSION_SECRET`, `DEMO_MODE=true`, `SEED_CASHIER_EMAIL`, `SEED_CASHIER_PASSWORD`, `SEED_PRINCIPAL_EMAIL`, `SEED_PRINCIPAL_PASSWORD`. `TEST_DATABASE_URL` is only needed for integration tests.
+- To initialise a fresh database run `npm run db:migrate && npm run db:seed` with that `DATABASE_URL`, then deploy with `vercel --prod`.
+- The hosted instance is a synthetic-data demo. `DEMO_MODE=true` allows one-click sign-in as either role, and recording payments/reversals changes the shared demo database (re-seed to reset). For a real school, set `DEMO_MODE=false` and use private credentials.
+
 ## AI usage
 
 AI assistance (an AI coding agent in the editor/terminal) was used for scaffolding, implementation drafts, test authoring, browser QA scripts, and copy drafting. Product decisions, fee-rule interpretation, data model, and verification were reviewed and driven step by step; every rule in the brief is covered by an automated test. Details and a breakdown are in [`docs/ai-usage.md`](docs/ai-usage.md).
 
 ## Unfinished / next
 
-- **Deployment:** the app is built to deploy on Vercel with any hosted PostgreSQL (Neon/Supabase/RDS) by setting `DATABASE_URL`, `TEST_DATABASE_URL` (optional in prod), `SESSION_SECRET`, `DEMO_MODE` and `SEED_*`; no production deployment URL is included here because the Neon marketplace terms acceptance was blocked in the build environment.
 - **Not in scope for the assignment but next:** online payment gateway (UPI/card) and auto-reconciliation, WhatsApp/SMS fee reminders and payment links, parent portal, refunds/credit notes, bulk admission import, multi-year rollover, and a printer-friendly thermal receipt format.
 - **Fee desk extras:** per-student fee-structure editing, transport route changes mid-year, partial waiver/scholarship approval workflow.
 - **Cover planner extras:** half-day absences, multi-day absence plans, exam-week timetables, and an audit log export.
